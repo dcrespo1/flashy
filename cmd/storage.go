@@ -54,6 +54,22 @@ func LoadDeck(name string) (Deck, error){
 
 }
 
+func DeckPath(name string) (string, error) {
+	cfg, err := LoadConfig()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(cfg.DecksDir, name+".json"), nil
+}
+
+func DeleteDeck(name string) error {
+	path, err := DeckPath(name)
+	if err != nil {
+		return err
+	}
+	return os.Remove(path)
+}
+
 func ListDecks() error {
 	cfg, err := LoadConfig()
 	if err != nil {
