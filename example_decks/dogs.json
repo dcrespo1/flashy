@@ -1,0 +1,105 @@
+{
+  "deck_name": "Dogs: Breeds, Biology & Behavior",
+  "cards": [
+    {
+      "question": "What order do domestic dogs belong to?",
+      "answer": "Carnivora. Despite being omnivores in practice, dogs are taxonomically classified as carnivores."
+    },
+    {
+      "question": "What is the scientific name of the domestic dog?",
+      "answer": "Canis lupus familiaris — a subspecies of the gray wolf (Canis lupus)."
+    },
+    {
+      "question": "Approximately how many years ago were dogs domesticated?",
+      "answer": "Roughly 15,000–40,000 years ago, making them the first domesticated animal."
+    },
+    {
+      "question": "How many breeds does the American Kennel Club (AKC) officially recognize?",
+      "answer": "Over 200 breeds, grouped into 7 categories."
+    },
+    {
+      "question": "What are the 7 AKC breed groups?",
+      "answer": "Herding, Hound, Non-Sporting, Sporting, Terrier, Toy, and Working."
+    },
+    {
+      "question": "Which dog breed is consistently ranked the most popular in the United States?",
+      "answer": "The French Bulldog has topped AKC popularity rankings in recent years."
+    },
+    {
+      "question": "What is a dog's normal resting heart rate?",
+      "answer": "60–140 beats per minute, depending on the dog's size (smaller dogs tend to have faster rates)."
+    },
+    {
+      "question": "How many times more powerful is a dog's sense of smell compared to a human's?",
+      "answer": "Up to 100,000 times more powerful, due to having roughly 300 million olfactory receptors."
+    },
+    {
+      "question": "Why do dogs pant?",
+      "answer": "To regulate body temperature — dogs cool down primarily through evaporation from the tongue and respiratory tract, not sweat glands."
+    },
+    {
+      "question": "Where do dogs have sweat glands?",
+      "answer": "In their paw pads (merocrine glands), which produce a small amount of sweat."
+    },
+    {
+      "question": "What is the average gestation period for a dog?",
+      "answer": "Approximately 63 days (9 weeks) from conception."
+    },
+    {
+      "question": "At what age are dogs generally considered adults?",
+      "answer": "Around 1–2 years old; larger breeds mature more slowly than smaller breeds."
+    },
+    {
+      "question": "What is the term for a group of puppies born in one birth?",
+      "answer": "A litter. Average litter size varies by breed but is typically 5–6 puppies."
+    },
+    {
+      "question": "What does it mean when a dog shows 'whale eye'?",
+      "answer": "The whites of the eyes (sclera) are visible, signaling stress, anxiety, or discomfort."
+    },
+    {
+      "question": "What is a 'zoomies' behavior in dogs?",
+      "answer": "Sudden bursts of frenetic running in circles; formally called Frenetic Random Activity Periods (FRAPs), often a sign of excitement or energy release."
+    },
+    {
+      "question": "Why do dogs circle before lying down?",
+      "answer": "An instinctive behavior inherited from wild ancestors who would trample grass or snow to create a comfortable, safe sleeping spot."
+    },
+    {
+      "question": "What is the purpose of a dog's whiskers (vibrissae)?",
+      "answer": "Sensory tools that detect subtle changes in airflow and help dogs navigate their environment."
+    },
+    {
+      "question": "What does a tucked tail typically indicate in a dog?",
+      "answer": "Fear, submission, anxiety, or pain."
+    },
+    {
+      "question": "What is the largest dog breed by weight?",
+      "answer": "The English Mastiff, which can exceed 200 lbs (90 kg)."
+    },
+    {
+      "question": "What is the smallest recognized dog breed?",
+      "answer": "The Chihuahua, typically weighing 2–6 lbs."
+    },
+    {
+      "question": "What breed holds the record for the fastest dog?",
+      "answer": "The Greyhound, capable of reaching speeds up to 45 mph (72 km/h)."
+    },
+    {
+      "question": "What causes the 'new puppy smell'?",
+      "answer": "A combination of milk, maternal pheromones, and microbiome scents — not fully understood but likely tied to neonatal pheromones."
+    },
+    {
+      "question": "At what age do puppies open their eyes?",
+      "answer": "Around 10–14 days after birth."
+    },
+    {
+      "question": "What is the critical socialization window for puppies?",
+      "answer": "Roughly 3–14 weeks of age — experiences during this period heavily shape adult behavior."
+    },
+    {
+      "question": "What does it mean when a dog 'play bows'?",
+      "answer": "Front legs stretched forward, rear end up — an invitation to play and a signal of friendly, non-aggressive intent."
+    }
+  ]
+}
