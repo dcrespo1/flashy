@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"fmt"
+	"math/rand"
 	"strings"
 
 	tea "github.com/charmbracelet/bubbletea"
@@ -169,6 +170,10 @@ var studyCmd = &cobra.Command{
 			fmt.Printf("Deck \"%s\" has no cards.\n", deckName)
 			return
 		}
+
+		rand.Shuffle(len(deck.Cards), func(i, j int) {
+			deck.Cards[i], deck.Cards[j] = deck.Cards[j], deck.Cards[i]
+		})
 
 		p := tea.NewProgram(studyModel{deck: deck, store: s})
 		if _, err := p.Run(); err != nil {

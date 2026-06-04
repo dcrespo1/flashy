@@ -1,5 +1,27 @@
 package internal
 
+import (
+	"regexp"
+	"strings"
+)
+
+var multiHyphen = regexp.MustCompile(`-{2,}`)
+
+func SanitizeDeckName(name string) string {
+	name = strings.ToLower(name)
+	name = strings.ReplaceAll(name, "&", "and")
+	var b strings.Builder
+	for _, r := range name {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+			b.WriteRune(r)
+		} else {
+			b.WriteRune('-')
+		}
+	}
+	name = multiHyphen.ReplaceAllString(b.String(), "-")
+	return strings.Trim(name, "-")
+}
+
 type Rating int
 
 const (

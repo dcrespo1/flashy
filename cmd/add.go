@@ -99,6 +99,12 @@ func runImport(s internal.Store, path string) {
 		return
 	}
 
+	sanitized := internal.SanitizeDeckName(deck.DeckName)
+	if sanitized != deck.DeckName {
+		fmt.Printf("Deck name sanitized: \"%s\" → \"%s\"\n", deck.DeckName, sanitized)
+		deck.DeckName = sanitized
+	}
+
 	_, loadErr := s.LoadDeck(deck.DeckName)
 	if loadErr == nil {
 		fmt.Printf("Deck \"%s\" already exists. Overwrite? (y/n): ", deck.DeckName)
@@ -113,7 +119,7 @@ func runImport(s internal.Store, path string) {
 				fmt.Println("Import cancelled.")
 				return
 			}
-			deck.DeckName = newName
+			deck.DeckName = internal.SanitizeDeckName(newName)
 		}
 	}
 
