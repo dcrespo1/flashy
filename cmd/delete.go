@@ -18,6 +18,11 @@ var deleteDeckCmd = &cobra.Command{
 	Short: "Delete a deck",
 	Args:  cobra.MinimumNArgs(1),
 	Run: func(cmd *cobra.Command, args []string) {
+		s, err := newStore()
+		if err != nil {
+			fmt.Println("Error loading config:", err)
+			return
+		}
 		name := strings.Join(args, " ")
 		fmt.Printf("Delete deck \"%s\"? This cannot be undone. (y/n): ", name)
 		var response string
@@ -26,7 +31,7 @@ var deleteDeckCmd = &cobra.Command{
 			fmt.Println("Cancelled.")
 			return
 		}
-		if err := DeleteDeck(name); err != nil {
+		if err := s.DeleteDeck(name); err != nil {
 			fmt.Println("Error deleting deck:", err)
 			return
 		}
@@ -39,6 +44,11 @@ var deleteCardCmd = &cobra.Command{
 	Short: "Delete a card from a deck by index",
 	Args:  cobra.MinimumNArgs(2),
 	Run: func(cmd *cobra.Command, args []string) {
+		s, err := newStore()
+		if err != nil {
+			fmt.Println("Error loading config:", err)
+			return
+		}
 		idxStr := args[len(args)-1]
 		deckName := strings.Join(args[:len(args)-1], " ")
 
@@ -48,7 +58,7 @@ var deleteCardCmd = &cobra.Command{
 			return
 		}
 
-		deck, err := LoadDeck(deckName)
+		deck, err := s.LoadDeck(deckName)
 		if err != nil {
 			fmt.Println("Error loading deck:", err)
 			return
@@ -62,7 +72,7 @@ var deleteCardCmd = &cobra.Command{
 		removed := deck.Cards[idx]
 		deck.Cards = append(deck.Cards[:idx], deck.Cards[idx+1:]...)
 
-		if err := SaveDeck(deck); err != nil {
+		if err := s.SaveDeck(deck); err != nil {
 			fmt.Println("Error saving deck:", err)
 			return
 		}

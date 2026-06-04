@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+
+	"github.com/dcrespo1/flashy/internal"
 )
 
 type Config struct {
@@ -76,6 +78,14 @@ func LoadConfig() (Config, error) {
 	return cfg, err
 } 
 
+
+func newStore() (internal.Store, error) {
+	cfg, err := LoadConfig()
+	if err != nil {
+		return internal.Store{}, err
+	}
+	return internal.Store{DecksDir: cfg.DecksDir}, nil
+}
 
 func ConfigExists() bool {
     fullPath, err := configPath()

@@ -1,0 +1,21 @@
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task --list
+
+  build:
+    desc: Build the flashy binary into build/ (Linux/WSL)
+    cmds:
+      - mkdir -p build
+      - go build -o build/flashy .
+
+  build-windows:
+    desc: Cross-compile the flashy binary for Windows (PowerShell)
+    env:
+      GOOS: windows
+      GOARCH: amd64
+    cmds:
+      - mkdir -p build
+      - go build -o build/flashy.exe .

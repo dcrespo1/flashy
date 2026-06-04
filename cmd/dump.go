@@ -14,16 +14,15 @@ var dumpCmd = &cobra.Command{
 	Short: "Export a deck to a JSON file",
 	Args:  cobra.MinimumNArgs(2),
 	Run: func(cmd *cobra.Command, args []string) {
+		s, err := newStore()
+		if err != nil {
+			fmt.Println("Error loading config:", err)
+			return
+		}
 		destPath := args[len(args)-1]
 		deckName := strings.Join(args[:len(args)-1], " ")
 
-		srcPath, err := DeckPath(deckName)
-		if err != nil {
-			fmt.Println("Error resolving deck path:", err)
-			return
-		}
-
-		if err := copyFile(srcPath, destPath); err != nil {
+		if err := copyFile(s.DeckPath(deckName), destPath); err != nil {
 			fmt.Println("Error exporting deck:", err)
 			return
 		}

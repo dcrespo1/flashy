@@ -10,7 +10,9 @@ import (
 var rootCmd = &cobra.Command{
 	Use:   "flashy",
 	Short: "flashy is a tool for studing some shit fast",
-	Run: func(cmd *cobra.Command, args []string) { },
+	RunE: func(cmd *cobra.Command, args []string) error {
+		return cmd.Help()
+	},
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
