@@ -1,0 +1,85 @@
+{
+  "deck_name": "Terraform Fundamentals",
+  "cards": [
+    {
+      "question": "What is the purpose of `terraform init`?",
+      "answer": "Initializes a working directory, downloads required providers, and sets up the backend."
+    },
+    {
+      "question": "What is the difference between `terraform plan` and `terraform apply`?",
+      "answer": "`plan` previews changes without making them; `apply` executes the changes against real infrastructure."
+    },
+    {
+      "question": "What is Terraform state and why does it matter?",
+      "answer": "A file (terraform.tfstate) that maps your config to real-world resources. Terraform uses it to determine what changes need to be made."
+    },
+    {
+      "question": "What is a remote backend in Terraform?",
+      "answer": "A storage location for state outside your local machine, such as Azure Blob Storage or S3, enabling team collaboration and state locking."
+    },
+    {
+      "question": "What does `terraform destroy` do?",
+      "answer": "Tears down all infrastructure managed by the current Terraform configuration."
+    },
+    {
+      "question": "What is a Terraform provider?",
+      "answer": "A plugin that lets Terraform interact with a specific platform (e.g. AWS, Azure, GCP). Declared in the `required_providers` block."
+    },
+    {
+      "question": "What is a Terraform module?",
+      "answer": "A reusable container of Terraform resources grouped together. Called with a `module` block and a source path or registry URL."
+    },
+    {
+      "question": "What is the difference between `locals` and `variables` in Terraform?",
+      "answer": "`variables` are inputs passed in from outside; `locals` are computed values defined within the config for internal reuse."
+    },
+    {
+      "question": "What does `terraform import` do?",
+      "answer": "Brings an existing real-world resource under Terraform management by associating it with a resource block in your config."
+    },
+    {
+      "question": "What is state locking in Terraform?",
+      "answer": "Prevents concurrent state modifications by multiple users. Supported by backends like S3+DynamoDB and Azure Blob Storage."
+    },
+    {
+      "question": "What is the `lifecycle` block used for in a Terraform resource?",
+      "answer": "Controls resource behavior with options like `create_before_destroy`, `prevent_destroy`, and `ignore_changes`."
+    },
+    {
+      "question": "What does `ignore_changes` do in a lifecycle block?",
+      "answer": "Tells Terraform to ignore changes to specified attributes after initial creation, preventing drift-triggered replacements."
+    },
+    {
+      "question": "What is OpenTofu?",
+      "answer": "An open-source fork of Terraform maintained by the Linux Foundation, created after HashiCorp changed Terraform's license to BSL in 2023."
+    },
+    {
+      "question": "How does Terraform handle dependencies between resources?",
+      "answer": "Implicitly via resource references (e.g. `azurerm_subnet.id`), or explicitly with `depends_on`."
+    },
+    {
+      "question": "What is a Terraform workspace?",
+      "answer": "An isolated state environment within the same configuration. Useful for managing dev/staging/prod with a single codebase."
+    },
+    {
+      "question": "What is the `data` block in Terraform used for?",
+      "answer": "Reads existing infrastructure or external data without managing it. For example, fetching an existing resource group or AMI ID."
+    },
+    {
+      "question": "What does `terraform taint` (or `terraform apply -replace`) do?",
+      "answer": "Marks a resource for forced replacement on the next apply, even if no config changes have been made."
+    },
+    {
+      "question": "How do you pass sensitive values into Terraform without hardcoding them?",
+      "answer": "Use environment variables (`TF_VAR_name`), a `.tfvars` file excluded from version control, or a secrets manager like Vault."
+    },
+    {
+      "question": "What is the purpose of `output` blocks in Terraform?",
+      "answer": "Expose values from your config after apply, making them available to users or other modules."
+    },
+    {
+      "question": "What is Terragrunt?",
+      "answer": "A thin wrapper around Terraform that adds DRY config patterns, remote state management, and multi-module orchestration."
+    }
+  ]
+}

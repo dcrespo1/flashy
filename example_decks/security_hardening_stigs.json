@@ -1,0 +1,65 @@
+{
+  "deck_name": "Security Hardening: STIGs, FIPS, CIS",
+  "cards": [
+    {
+      "question": "What is a DISA STIG?",
+      "answer": "A Security Technical Implementation Guide — a set of configuration standards published by DISA to harden DoD systems."
+    },
+    {
+      "question": "What tool is used to view and apply STIGs?",
+      "answer": "STIG Viewer (Java GUI) for reading STIGs; OpenSCAP / oscap CLI for automated scanning and remediation."
+    },
+    {
+      "question": "What is FIPS 140-2?",
+      "answer": "A US government standard for cryptographic modules. FIPS mode restricts a system to approved algorithms (e.g. AES, SHA-2) only."
+    },
+    {
+      "question": "How do you enable FIPS mode on RHEL/CentOS?",
+      "answer": "Install the `fips-mode-setup` package, run `fips-mode-setup --enable`, and reboot. The kernel enforces approved crypto only."
+    },
+    {
+      "question": "What is the CIS Benchmark?",
+      "answer": "A set of security best-practice configuration guidelines published by the Center for Internet Security, covering OSes, Kubernetes, cloud platforms, etc."
+    },
+    {
+      "question": "What is OpenSCAP?",
+      "answer": "An open-source toolkit for automated compliance checking using SCAP content (XCCDF/OVAL). Used to scan systems against STIGs and CIS benchmarks."
+    },
+    {
+      "question": "What is the SCAP Security Guide (SSG)?",
+      "answer": "An open-source collection of SCAP content (github: ComplianceAsCode/content) for automating STIG and CIS compliance checks."
+    },
+    {
+      "question": "What is the Kubernetes CIS Benchmark focused on?",
+      "answer": "Hardening the API server, etcd, kubelet, and network policies. Covers authentication, authorization, audit logging, and pod security."
+    },
+    {
+      "question": "What does NIST 800-190 cover?",
+      "answer": "Application Container Security Guide — security guidance for container images, registries, orchestrators, and host OS."
+    },
+    {
+      "question": "What is a CAT I finding in a STIG?",
+      "answer": "The highest severity — a vulnerability that could directly enable unauthorized access or significant data loss if exploited."
+    },
+    {
+      "question": "What is the purpose of audit logging in a hardened Linux system?",
+      "answer": "Records security-relevant events (logins, privilege escalation, file access) for forensic investigation and compliance (auditd)."
+    },
+    {
+      "question": "What is SELinux and what does it provide beyond standard Linux permissions?",
+      "answer": "Mandatory Access Control (MAC) enforced by the kernel. Confines processes to defined policies even if they run as root."
+    },
+    {
+      "question": "What does `oscap xccdf eval` do?",
+      "answer": "Runs an OpenSCAP evaluation of a system against an XCCDF benchmark profile, producing a pass/fail report per rule."
+    },
+    {
+      "question": "What is a Plan of Action and Milestones (POA&M)?",
+      "answer": "A document tracking known security weaknesses, remediation plans, and timelines. Required for ATO processes."
+    },
+    {
+      "question": "What is the difference between a STIG and an SRG?",
+      "answer": "An SRG (Security Requirements Guide) is a general framework; a STIG is a product-specific implementation of an SRG."
+    }
+  ]
+}

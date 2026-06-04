@@ -1,0 +1,65 @@
+{
+  "deck_name": "AWS for Azure Engineers",
+  "cards": [
+    {
+      "question": "What is the AWS equivalent of Azure Resource Groups?",
+      "answer": "AWS doesn't have a direct equivalent — resources are organized by account, region, and optionally tagged. AWS Organizations manages multi-account structure."
+    },
+    {
+      "question": "What is the AWS equivalent of Azure Virtual Network (VNet)?",
+      "answer": "Amazon VPC (Virtual Private Cloud). Subnets, route tables, and security groups work similarly to Azure's model."
+    },
+    {
+      "question": "What is the AWS equivalent of Azure AKS?",
+      "answer": "Amazon EKS (Elastic Kubernetes Service). Managed Kubernetes control plane; you manage node groups or use Fargate for serverless nodes."
+    },
+    {
+      "question": "What is the AWS equivalent of Azure Blob Storage?",
+      "answer": "Amazon S3 (Simple Storage Service). Buckets are analogous to containers; objects are analogous to blobs."
+    },
+    {
+      "question": "What is the AWS equivalent of Azure Active Directory?",
+      "answer": "AWS IAM for resource access control. For identity/SSO, AWS IAM Identity Center (formerly SSO) or Cognito serve similar roles."
+    },
+    {
+      "question": "What is an IAM role in AWS and how does it differ from an IAM user?",
+      "answer": "A role is assumed temporarily by services, users, or workloads. Users have long-term credentials. Roles are preferred for workload identity."
+    },
+    {
+      "question": "What is AWS GovCloud?",
+      "answer": "An isolated AWS region (us-gov-west-1, us-gov-east-1) for US government workloads. Subject to ITAR controls and limited to US persons."
+    },
+    {
+      "question": "What is the difference between a security group and a network ACL in AWS?",
+      "answer": "Security groups are stateful and apply to instances; network ACLs are stateless and apply at the subnet level."
+    },
+    {
+      "question": "What is an EKS node group?",
+      "answer": "A managed group of EC2 instances that serve as worker nodes in an EKS cluster. AWS handles node provisioning and lifecycle."
+    },
+    {
+      "question": "What is the AWS equivalent of Azure Managed Identity?",
+      "answer": "IAM Roles for Service Accounts (IRSA) in EKS, or EC2 instance profiles. Allows workloads to assume IAM roles without static credentials."
+    },
+    {
+      "question": "What is an S3 bucket policy vs an IAM policy in AWS?",
+      "answer": "S3 bucket policies are resource-based and attached to the bucket; IAM policies are identity-based and attached to users/roles."
+    },
+    {
+      "question": "What does the AWS shared responsibility model mean for EKS?",
+      "answer": "AWS manages the control plane; you are responsible for worker nodes, pod security, network policies, and runtime configuration."
+    },
+    {
+      "question": "What is AWS CloudFormation and how does it compare to Terraform?",
+      "answer": "CloudFormation is AWS-native IaC (JSON/YAML). Terraform is cloud-agnostic HCL. Both manage infrastructure as code but Terraform works across providers."
+    },
+    {
+      "question": "What is an AWS availability zone (AZ)?",
+      "answer": "A physically separate data center within a region. Deploying across multiple AZs provides high availability."
+    },
+    {
+      "question": "What is the AWS equivalent of Azure Key Vault?",
+      "answer": "AWS Secrets Manager (for secrets/rotation) and AWS KMS (for encryption key management). Both are often used together."
+    }
+  ]
+}

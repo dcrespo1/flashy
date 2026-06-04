@@ -1,0 +1,85 @@
+{
+  "deck_name": "Kubernetes Deep Ops",
+  "cards": [
+    {
+      "question": "What is a Kubernetes operator?",
+      "answer": "A controller that encodes domain-specific operational knowledge, using CRDs to manage complex stateful applications."
+    },
+    {
+      "question": "What is a Custom Resource Definition (CRD)?",
+      "answer": "Extends the Kubernetes API by defining a new resource type. Once created, users can manage instances of it like any built-in resource."
+    },
+    {
+      "question": "What is the difference between a validating and mutating admission webhook?",
+      "answer": "Mutating webhooks can modify incoming objects before persistence; validating webhooks only accept or reject them."
+    },
+    {
+      "question": "What is a PodDisruptionBudget (PDB) and when would it block a node drain?",
+      "answer": "A PDB sets minimum available replicas during voluntary disruptions. A drain is blocked if honoring it would violate the budget."
+    },
+    {
+      "question": "What is the difference between RKE2 and K3s?",
+      "answer": "RKE2 is security-focused (FIPS, CIS hardened, no dockershim) for production; K3s is lightweight for edge/dev. Both are Rancher projects."
+    },
+    {
+      "question": "What is pod anti-affinity used for?",
+      "answer": "Spreads pods across nodes or zones by repelling pods with matching labels from being scheduled together."
+    },
+    {
+      "question": "What does a Kubernetes network policy do?",
+      "answer": "Controls ingress and egress traffic between pods at the IP/port level. Requires a CNI that supports it (e.g. Cilium, Calico)."
+    },
+    {
+      "question": "What is the controller-runtime library used for in Go?",
+      "answer": "A Go SDK for building Kubernetes controllers and operators. Provides reconciler interfaces, client wrappers, and manager setup."
+    },
+    {
+      "question": "What is a reconciler loop in a Kubernetes operator?",
+      "answer": "A function called whenever the desired state changes. It compares desired vs actual state and takes action to converge them."
+    },
+    {
+      "question": "What is Kyverno?",
+      "answer": "A Kubernetes-native policy engine. Policies are written as Kubernetes resources and can validate, mutate, or generate objects."
+    },
+    {
+      "question": "What is the difference between a ClusterRole and a Role in RBAC?",
+      "answer": "Role is namespace-scoped; ClusterRole applies cluster-wide or can be bound to a namespace via RoleBinding."
+    },
+    {
+      "question": "What does a pod security standard (restricted) enforce?",
+      "answer": "Disallows privileged containers, requires non-root users, drops all capabilities, and enforces seccomp profiles."
+    },
+    {
+      "question": "What is a Helm hook and when would you use one?",
+      "answer": "A hook runs a Job at a specific lifecycle point (pre-install, post-upgrade, etc.). Used for migrations, seed jobs, or cleanup."
+    },
+    {
+      "question": "What is the difference between a StatefulSet and a Deployment?",
+      "answer": "StatefulSets provide stable pod identities, ordered scaling, and persistent volume claims per replica. Deployments are for stateless workloads."
+    },
+    {
+      "question": "What does the cluster autoscaler do?",
+      "answer": "Automatically adjusts the number of nodes by scaling up when pods are unschedulable and scaling down underutilized nodes."
+    },
+    {
+      "question": "What is a VolumeSnapshot in Kubernetes?",
+      "answer": "A point-in-time snapshot of a PersistentVolume, managed via the VolumeSnapshot CRD and a CSI driver that supports snapshots."
+    },
+    {
+      "question": "What does `kubectl drain` do vs `kubectl cordon`?",
+      "answer": "`cordon` marks a node unschedulable for new pods; `drain` also evicts existing pods (respecting PDBs) to empty the node."
+    },
+    {
+      "question": "What is a readiness probe vs a liveness probe?",
+      "answer": "Readiness controls whether a pod receives traffic; liveness controls whether the container is restarted if unhealthy."
+    },
+    {
+      "question": "What is Cilium and what does it provide beyond basic CNI?",
+      "answer": "An eBPF-based CNI that provides network policies, load balancing, observability (Hubble), and service mesh features without sidecars."
+    },
+    {
+      "question": "What is the purpose of `ownerReferences` on a Kubernetes object?",
+      "answer": "Links a dependent object to its owner. When the owner is deleted, Kubernetes garbage collects the dependents automatically."
+    }
+  ]
+}
