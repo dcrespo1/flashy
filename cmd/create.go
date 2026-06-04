@@ -4,21 +4,24 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/dcrespo1/flashy/internal"
 	"github.com/spf13/cobra"
 )
 
-// createCmd represents the create command
 var createCmd = &cobra.Command{
 	Use:   "create [deck name]",
 	Short: "Create a new flashcard deck",
-	Args: cobra.MinimumNArgs(1),
+	Args:  cobra.MinimumNArgs(1),
 	Run: func(cmd *cobra.Command, args []string) {
-		joinedArgs := strings.Join(args, " ")
-		deck := CreateDeck(joinedArgs)
-		err := SaveDeck(deck)
+		s, err := newStore()
 		if err != nil {
-    		fmt.Println("Error saving deck:", err)
-    		return
+			fmt.Println("Error loading config:", err)
+			return
+		}
+		deck := internal.CreateDeck(strings.Join(args, " "))
+		if err := s.SaveDeck(deck); err != nil {
+			fmt.Println("Error saving deck:", err)
+			return
 		}
 		fmt.Println("Created Deck:", deck.DeckName)
 	},

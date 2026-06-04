@@ -11,15 +11,20 @@ var listCmd = &cobra.Command{
 	Use:   "list [deck]",
 	Short: "List all decks, or all cards in a deck",
 	Run: func(cmd *cobra.Command, args []string) {
+		s, err := newStore()
+		if err != nil {
+			fmt.Println("Error loading config:", err)
+			return
+		}
 		if len(args) == 0 {
-			if err := ListDecks(); err != nil {
+			if err := s.ListDecks(); err != nil {
 				fmt.Println("Error listing decks:", err)
 			}
 			return
 		}
 
 		deckName := strings.Join(args, " ")
-		deck, err := LoadDeck(deckName)
+		deck, err := s.LoadDeck(deckName)
 		if err != nil {
 			fmt.Printf("Deck \"%s\" not found.\n", deckName)
 			return

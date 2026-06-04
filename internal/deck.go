@@ -1,4 +1,4 @@
-package cmd
+package internal
 
 type Rating int
 
@@ -11,6 +11,7 @@ const (
 type Card struct {
     Question string `json:"question"`
     Answer   string `json:"answer"`
+    Rating   Rating `json:"rating,omitempty"`
 }
 
 type Deck struct {
